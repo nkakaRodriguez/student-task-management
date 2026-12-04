@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-task-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: student-task
+  template:
+    metadata:
+      labels:
+        app: student-task
+    spec:
+      containers:
+        - name: student-task-container
+          image: student-task-management:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
